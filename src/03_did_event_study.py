@@ -230,7 +230,7 @@ def plot_event_study(
     ax.spines["right"].set_visible(False)
 
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", pad_inches=0.15)
     plt.close(fig)
 
 
