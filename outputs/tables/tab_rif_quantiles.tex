@@ -1,0 +1,32 @@
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{l}{\textbf{Panel A: Unconditional Quantile Regressions (RIF-OLS, Firpo--Fortin--Lemieux 2009)}} \\
+\midrule
+ & (1) Q10 & (2) Q25 & (3) Q50 & (4) Q75 & (5) Q90 & (6) Mean OLS \\
+\midrule
+$\text{AI\_Std}_o$ & 0.0561*** & 0.1229*** & 0.2751*** & 0.2568*** & 0.1495*** & 0.1867*** \\
+ & (0.0195) & (0.0235) & (0.0334) & (0.0543) & (0.0481) & (0.0271) \\[0.3em]
+$\text{Mismatched}_{it}$ & -0.0079 & 0.0073 & 0.0024 & -0.0242 & -0.0172 & -0.0092 \\
+ & (0.0216) & (0.0249) & (0.0221) & (0.0258) & (0.0246) & (0.0178) \\[0.3em]
+$\text{AI\_Std}_o \times \text{Mismatched}_{it}$ & -0.0325 & -0.0480** & -0.1326*** & -0.1248*** & -0.0796* & -0.0917*** \\
+ & (0.0249) & (0.0224) & (0.0217) & (0.0366) & (0.0438) & (0.0210) \\
+\midrule
+Unconditional $\hat{q}_\tau$ / Mean ($\ln w$) & 8.379 & 8.750 & 9.249 & 9.929 & 10.360 & 9.325 \\
+Controls (Age, $\text{Age}^2$, Edu, Sex) & Yes & Yes & Yes & Yes & Yes & Yes \\
+Service Sector \& Quarter FE & Yes & Yes & Yes & Yes & Yes & Yes \\
+Observations & 81,641 & 81,641 & 81,641 & 81,641 & 81,641 & 81,641 \\
+$R^2$ & 0.134 & 0.247 & 0.417 & 0.330 & 0.150 & 0.483 \\
+\midrule
+\multicolumn{7}{l}{\textbf{Panel B: Industry-Quarter Bartik Shift-Share IV (Dep.\ Var.: $\log P_{90}/P_{10}$ Wage Gap)}} \\
+\midrule
+ & \multicolumn{2}{c}{OLS Benchmark} & \multicolumn{2}{c}{First Stage ($\text{AI\_Shock}_{jt}$)} & \multicolumn{2}{c}{2SLS ($\log P_{90}/P_{10}$)} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Realized $\text{AI\_Shock}_{jt}$ (Instrumented by $Z_{jt}$) & \multicolumn{2}{c}{0.0472} & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{0.0176} \\
+ & \multicolumn{2}{c}{(0.0629)} & \multicolumn{2}{c}{} & \multicolumn{2}{c}{(0.0372)} \\[0.25em]
+Bartik IV ($Z_{jt} = \sum_o s_{oj,\text{pre}}\beta_o \cdot \text{Post}_t$) & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{4.9372***} & \multicolumn{2}{c}{---} \\
+ & \multicolumn{2}{c}{} & \multicolumn{2}{c}{(0.3697)} & \multicolumn{2}{c}{} \\
+\midrule
+First-Stage $F$-Statistic (Gate 4 $> 10$) & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{178.38} & \multicolumn{2}{c}{Partial $R^2 = 0.717$} \\
+Industry-Quarter Cells / NIC-2d Clusters & \multicolumn{6}{c}{$N = 416$ cells across 26 NIC-2d service industries (NIC-2d \& Quarter FE)} \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,30 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Raw & processed datasets (large / restricted MoSPI PLFS microdata)
+data/raw/
+data/processed/
+
+# Downloaded literature PDFs
+corpus/pdfs/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

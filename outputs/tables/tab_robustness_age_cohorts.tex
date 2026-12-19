@@ -1,0 +1,18 @@
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Skill Mismatch Indicator ($\text{Mismatched}_{it}$)} & \multicolumn{3}{c}{Log Real Wage ($\ln w_{it}$)} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & (1) Entry (20--29) & (2) Mid (30--49) & (3) Pooled DDD & (4) Entry (20--29) & (5) Mid (30--49) & (6) Pooled DDD \\
+\midrule
+$\text{PostGenAI}_t \times \text{AI\_Std}_o$ & -0.0062 & -0.0186** & -0.0113 & 0.0010 & -0.0099 & -0.0109 \\
+ & (0.0122) & (0.0086) & (0.0080) & (0.0128) & (0.0089) & (0.0088) \\[0.3em]
+$\text{PostGenAI}_t \times \text{AI\_Std}_o \times \mathbb{1}[\text{Age 20--29}]$ & --- & --- & -0.0054 & --- & --- & 0.0082 \\
+ &  &  & (0.0117) &  &  & (0.0124) \\
+\midrule
+Controls (Age, $\text{Age}^2$, Edu, Sex) & Yes & Yes & Yes & Yes & Yes & Yes \\
+Occ $\times$ Sector FE & Yes & Yes & Yes & Yes & Yes & Yes \\
+Sector $\times$ Quarter FE & Yes & Yes & Yes & Yes & Yes & Yes \\
+Observations & 23,979 & 44,350 & 68,407 & 23,979 & 44,350 & 68,407 \\
+$R^2$ & 0.126 & 0.111 & 0.088 & 0.568 & 0.566 & 0.565 \\
+\bottomrule
+\end{tabular}

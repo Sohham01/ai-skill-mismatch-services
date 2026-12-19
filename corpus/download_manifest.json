@@ -1,0 +1,52 @@
+[
+  {
+    "file": "corpus/pdfs/LIT-01_Acemoglu_2025.pdf",
+    "status": "SKIPPED_EXISTS",
+    "bytes": 1040504,
+    "url": "https://economics.mit.edu/sites/default/files/2024-05/The%20Simple%20Macroeconomics%20of%20AI.pdf"
+  },
+  {
+    "file": "corpus/pdfs/LIT-02_Acemoglu_Restrepo_2022.pdf",
+    "status": "SKIPPED_EXISTS",
+    "bytes": 8103170,
+    "url": "https://economics.mit.edu/sites/default/files/2022-10/Tasks%20Automation%20and%20the%20Rise%20in%20US%20Wage%20Inequality.pdf"
+  },
+  {
+    "file": "corpus/pdfs/LIT-04_Eloundou_2024.pdf",
+    "status": "SKIPPED_EXISTS",
+    "bytes": 2119311,
+    "url": "https://arxiv.org/pdf/2303.10130.pdf"
+  },
+  {
+    "file": "corpus/pdfs/LIT-05_Acemoglu_Autor_2022.pdf",
+    "status": "SKIPPED_EXISTS",
+    "bytes": 1775269,
+    "url": "https://shapingwork.mit.edu/wp-content/uploads/2023/10/Paper_Artificial-Intelligence-and-Jobs-Evidence-from-Online-Vacancies.pdf"
+  },
+  {
+    "file": "corpus/pdfs/LIT-06_Brynjolfsson_2025.pdf",
+    "status": "SKIPPED_EXISTS",
+    "bytes": 2053911,
+    "url": "https://www.nber.org/system/files/working_papers/w31161/w31161.pdf"
+  },
+  {
+    "file": "corpus/pdfs/LIT-08_Albanesi_2023.pdf",
+    "status": "SKIPPED_EXISTS",
+    "bytes": 1724705,
+    "url": "https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2831~fabeeb6849.en.pdf"
+  },
+  {
+    "file": "data/raw/eloundou_occ_level_raw.csv",
+    "status": "DOWNLOADED",
+    "http_status": 200,
+    "bytes": 126022,
+    "url": "https://raw.githubusercontent.com/openai/GPTs-are-GPTs/main/data/occ_level.csv"
+  },
+  {
+    "file": "data/raw/AIOE_DataAppendix.xlsx",
+    "status": "DOWNLOADED",
+    "http_status": 200,
+    "bytes": 170359,
+    "url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/AIOE_DataAppendix.xlsx"
+  }
+]

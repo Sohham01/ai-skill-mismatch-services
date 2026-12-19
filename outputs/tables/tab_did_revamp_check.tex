@@ -1,0 +1,17 @@
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{Skill Mismatch ($\text{SMI}^{\text{edu}}$)} & \multicolumn{3}{c}{Log Employment ($\ln \text{Emp}$)} & \multicolumn{3}{c}{Mean Log Real Wage ($\overline{\ln w}$)} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+ & (1) Full & (2) $\le 2024$ & (3) +Trends & (4) Full & (5) $\le 2024$ & (6) +Trends & (7) Full & (8) $\le 2024$ & (9) +Trends \\
+\midrule
+$\text{PostGenAI}_t \times \text{AI\_Std}_o$ & -0.0110* & -0.0115 & -0.0155 & -0.0003 & 0.0089 & 0.0402 & -0.0029 & -0.0018 & -0.0037 \\
+ & (0.0063) & (0.0073) & (0.0109) & (0.0236) & (0.0261) & (0.0355) & (0.0086) & (0.0102) & (0.0144) \\
+\midrule
+Sample Window & Full & $\le 2024$ & Full & Full & $\le 2024$ & Full & Full & $\le 2024$ & Full \\
+Occ $\times$ Sector FE & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+Sector $\times$ Quarter FE & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+Occ $\times$ Sector Linear Trends & No & No & Yes & No & No & Yes & No & No & Yes \\
+Observations (Cells) & 4,553 & 3,128 & 4,553 & 4,553 & 3,128 & 4,553 & 4,553 & 3,128 & 4,553 \\
+$R^2$ & 0.441 & 0.428 & 0.524 & 0.945 & 0.940 & 0.956 & 0.868 & 0.876 & 0.894 \\
+\bottomrule
+\end{tabular}

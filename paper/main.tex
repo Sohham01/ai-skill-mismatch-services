@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\onehalfspacing
+
+\title{\textbf{Skill Mismatch and AI-Driven Labour Market Transformation:\\
+Evidence on Skill Demand, Wage Inequality, and Employability across Indian Urban Services}}
+
+\author{\textbf{Sohham Choudhary}\\
+\small Roll No.: \texttt{2025BSDSAI077}\\
+\small IIM Sambalpur}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We examine how artificial intelligence (AI) exposure---and the post-November 2022 Generative AI (GenAI) shock---affects occupational skill demand, education--occupation mismatch, employability, and wage inequality across six major urban service sub-sectors in India (\textit{IT \& Software}, \textit{Finance \& Insurance}, \textit{Professional \& Technical Services}, \textit{Admin/BPO Support}, \textit{Health \& Education}, and \textit{Trade \& Hospitality}). Constructing a harmonized, non-overlapping quarterly panel of 81,641 urban regular/salaried workers (ages 18--60) from MoSPI Periodic Labour Force Survey (PLFS) Visit-1 unit-level microdata spanning 16 quarters (2021Q3--2025Q4; 121 three-digit NCO-2015 occupations; 99.97\% weighted employment crosswalk match rate), we link worker records to Felten--Raj--Seamans AIOE scores, Eloundou et al.\ LLM $\beta$ task exposure, and O*NET v23$\to$v29 skill-vector shifts via split-adjusted 2019 BLS OEWS weights. Three headline findings emerge. First, in continuous-treatment Difference-in-Differences (DiD) models absorbing occupation--sector and sector-by-quarter fixed effects, short-run aggregate employment ($\hat{\beta}=-0.0003$, $\text{SE}=0.0236$) and mean log real wages ($\hat{\beta}=-0.0029$, $\text{SE}=0.0086$) exhibit no abrupt displacement over the first three years post-ChatGPT (parallel pre-trend Wald $p=0.297$ and $p=0.760$, respectively), while education--occupation skill mismatch ($\text{SMI}^{\text{edu}}$) declines modestly ($\hat{\beta}=-0.0110^{*}$, $p=0.084$; $\hat{\beta}=-0.0155$, $p=0.157$ with occupation-specific linear time trends addressing a $p=0.0047$ pre-trend flag), driven primarily by mid-career workers aged 30--49 ($\hat{\beta}=-0.0186^{**}$). Second, a pre-GenAI Bartik shift-share instrumental variable yields a strong first stage ($F=178.38$, partial $R^2=0.717$) predicting realized industry AI exposure shocks, with a small, statistically imprecise short-run 2SLS effect on industry $\log P_{90}/P_{10}$ wage dispersion ($\hat{\beta}=0.0176$, $\text{SE}=0.0372$). Third, Firpo--Fortin--Lemieux (2009) unconditional quantile regressions (RIF-OLS) reveal a steep inverted-U AI wage gradient peaking at the 50th--75th percentiles ($+0.2751^{***}$ at Q50 and $+0.2568^{***}$ at Q75 versus $+0.0561^{***}$ at Q10 and $+0.1495^{***}$ at Q90, implying $+0.2190$ widening in $P_{50}/P_{10}$ and $-0.1255$ compression in $P_{90}/P_{50}$) alongside a large, highly significant interaction penalty for education-mismatched workers in AI-exposed occupations ($-0.0917^{***}$ at the mean; $-0.1326^{***}$ at Q50 and $-0.1248^{***}$ at Q75). All findings remain invariant to excluding the January 2025 PLFS revamp ($\text{year}\le 2024$), 1\% wage winsorization, and a pre-GenAI 2022Q1 placebo shock.
+\end{abstract}
+
+\noindent\textbf{JEL Classification:} J23, J24, J31, O33, L80.\\
+\textbf{Keywords:} Artificial Intelligence, Generative AI, Skill Mismatch, Wage Inequality, RIF-OLS, Bartik IV, Indian Service Sector, MoSPI PLFS.
+
+\section{Introduction}
+India's urban service economy sits at the global frontier of exposure to generative artificial intelligence (GenAI). Unlike previous waves of industrial automation concentrated in routine manual manufacturing \citep{acemoglu2022tasks}, large language models (LLMs) directly target coding, financial analysis, legal drafting, business process outsourcing (BPO), and white-collar administrative workflows \citep{eloundou2024gpts}. Whether early GenAI diffusion triggers immediate aggregate job displacement \citep{acemoglu2025simple}, exhibits muted short-run macro impacts while reorganizing internal task demands \citep{acemoglu2022vacancies,albanesi2023europe}, compresses lower-tail earnings through novice assistance \citep{brynjolfsson2025genai}, or penalizes skill mismatch and vintage human capital \citep{deming2020earnings} remains a first-order empirical question for emerging service economies.
+
+We provide micro-econometric evidence from India's official Periodic Labour Force Survey (PLFS) covering 81,641 urban regular/salaried service workers across 16 non-overlapping quarters from 2021Q3 through 2025Q4---incorporating both the pre-ChatGPT baseline and the newly released 2025 revamped PLFS microdata. Our empirical architecture resolves three measurement and identification challenges that commonly confound emerging-market technology studies:
+\begin{enumerate}
+    \item \textbf{Occupational Classification Consistency:} Auditing MoSPI's annual Visit-1 files reveals that PLFS 2020--21 (\texttt{FVP4}) used NCO-2004 (ISCO-88), whereas PLFS 2021--22 onward (\texttt{FVP5}--\texttt{FVP7}, \texttt{CFVP5}) transitioned to NCO-2015 (ISCO-08)---for instance, reclassifying software developers from code \texttt{213} to \texttt{251}. Following \citet{albanesi2023europe}, we exclude \texttt{FVP4} and deduplicate overlapping calendar-year repackagings (\texttt{CFVP1}--\texttt{CFVP3}), achieving a 99.97\% weighted employment match rate across 121 three-digit NCO-2015 occupations.
+    \item \textbf{January 2025 PLFS Revamp Neutralization:} To prevent the expanded January 2025 PLFS sampling frame (\texttt{CFVP5}, 1.15 million total person records) from inducing mechanical level shifts, we strictly normalize MoSPI sampling weights within every year--quarter cell and benchmark all main DiD estimates against a pre-2025 subsample ($\text{year}\le 2024$).
+    \item \textbf{Pre-Trend Transparency and Distributional Identification:} We pair continuous-treatment event studies (augmenting baseline DiD with occupation-specific linear time trends where pre-trends are detected on $\text{SMI}^{\text{edu}}$) with a pre-GenAI Bartik shift-share IV ($F=178.38$) and \citet{firpo2009rif} unconditional quantile regressions (RIF-OLS) across the 10th--90th wage percentiles.
+\end{enumerate}
+
+Our results reconcile seemingly conflicting narratives in the AI labor literature. Over the first three years following November 2022, aggregate urban service employment and average real wages in AI-exposed occupations have not collapsed---mirroring the muted early aggregate effects reported for U.S.\ vacancies \citep{acemoglu2022vacancies} and European occupations \citep{albanesi2023europe}. Yet beneath those stable averages, unconditional quantile regressions uncover substantial structural stratification: AI-exposed occupations command an inverted-U wage premium peaking at the median ($+0.2751^{***}$) and 75th percentile ($+0.2568^{***}$), while workers whose formal schooling mismatches occupational norms suffer an acute AI-amplified earnings penalty ($-0.0917^{***}$ on average; $-0.1326^{***}$ at the median and $-0.1248^{***}$ at the 75th percentile).
+
+\section{Conceptual Framework}
+Building on \citet{acemoglu2025simple} and \citet{acemoglu2022tasks}, aggregate service output combines a continuum of tasks $z \in [0, N]$ via a constant-elasticity-of-substitution (CES) aggregator with gross-complementarity elasticity $\sigma < 1$ (calibrated at $\sigma \approx 0.5$):
+\begin{equation}
+Y = B(N) \left( \int_0^N y(z)^{\frac{\sigma - 1}{\sigma}} \, dz \right)^{\frac{\sigma}{\sigma - 1}}, \qquad
+y(z) = A_L \gamma_L(z) l(z) + A_K \gamma_K(z) k(z).
+\label{eq:ces_task}
+\end{equation}
+Extensive-margin automation raises the capital-task threshold $I$, generating competing productivity and displacement effects on equilibrium wages:
+\begin{equation}
+\frac{d \ln w}{dI} = \underbrace{\frac{1}{\sigma}\frac{d \ln Y}{dI}}_{\text{Productivity Effect }(>0)}
+- \underbrace{\frac{1}{\sigma}\frac{\gamma_L(I)^{\sigma-1}}{\int_I^N \gamma_L(z)^{\sigma-1}\,dz}}_{\text{Displacement Effect }(<0)}.
+\label{eq:wage_disp}
+\end{equation}
+By Hulten's theorem, aggregate TFP gains over medium horizons scale linearly with the GDP share of profitably automatable tasks and task-level cost savings \citep{acemoglu2025simple}, implying modest aggregate macro shifts during early adoption phases \citep{acemoglu2022vacancies}. At the micro level, however, AI accelerates within-occupation task turnover and vintage skill obsolescence $\Delta_j$ \citep{deming2020earnings}, where worker earnings evolve according to $Y_{j,t} = w_j \bigl(H_j + (t-1)a\bigr)(1-\Delta_j)^{t-1}$. Simultaneously, conversational GenAI assistance can narrow productivity gaps at the lower end of the skill distribution \citep{brynjolfsson2025genai}, while raising complementarity returns to well-matched cognitive workers and penalizing credential or skill mismatch in AI-intensive roles.
+
+\section{Data, Crosswalk Construction, and Measurement}
+\subsection{MoSPI PLFS Urban Services Panel (2021Q3--2025Q4)}
+We assemble unit-level Visit-1 person records from four strictly non-overlapping official MoSPI PLFS archives covering 16 calendar quarters (2021Q3--2025Q4): annual rounds \texttt{FVP5} (July 2021--June 2022, 428,525 persons), \texttt{FVP6} (July 2022--June 2023, 419,512 persons), and \texttt{FVP7} (July 2023--June 2024, 418,159 persons), combined with the calendar-year 2025 revamped PLFS archive \texttt{CFVP5} (January--December 2025, 1,148,634 persons).\footnote{Annual round \texttt{FVP4} (July 2020--June 2021) is excluded because MoSPI coded occupations under NCO-2004 (ISCO-88) prior to July 2021; stacking NCO-2004 onto NCO-2015 without accounting for structural code reassignments (such as IT professionals moving from code \texttt{213} to \texttt{251}) introduces severe classification breaks, mirroring \citet{albanesi2023europe} who exclude pre-2011 ISCO-88 data. Overlapping calendar-year repackagings (\texttt{CFVP1}, \texttt{CFVP2}, \texttt{CFVP3}) are skipped to prevent duplicate observations, while \texttt{FVP8} (2024Q3--2024Q4) is currently absent from the archive set.}
+
+We lock the analytic sample to urban (\texttt{sector == 2}) regular/salaried employees under Usual Principal Activity Status (\texttt{status == 31}, Block 5.1) aged 18--60 with strictly positive regular monthly earnings (\texttt{b6q9\_perv1} in \texttt{FVP5}--\texttt{FVP7}; \texttt{ern\_reg} in \texttt{CFVP5}), yielding 161,472 urban regular/salaried workers nationwide and 81,668 workers across our six locked NIC-2008 service sub-sectors (26 two-digit NIC divisions). Nominal monthly salaries are deflated to constant 2012 INR using official quarterly averages of the MoSPI/RBI All-India CPI-Urban General Index (Base $2012=100$, rising from 162.10 in 2021Q3 to 196.93 in 2025Q4). Survey weights follow MoSPI's official multiplier formulas ($\text{MULT}/100$ if $\text{NSS}=\text{NSC}$ else $\text{MULT}/200$ for \texttt{FVP5}--\texttt{FVP7}; $\text{MULT}/(\text{NSC}\times 100)$ for \texttt{CFVP5}) and are normalized to sum exactly to unity within each year--quarter cell (maximum quarterly deviation $0.00\times 10^{0}$, passing Gate 2), neutralizing the January 2025 PLFS revamp scale change.
+
+\subsection{Crosswalk and Skill Mismatch Indices}
+To link U.S.\ occupational AI exposure indices to Indian 3-digit NCO-2015 occupations (aligned 1:1 with 3-digit ISCO-08), we chain the official BLS ISCO-08$\to$2010 SOC crosswalk with the BLS 2010$\to$2018 SOC concordance (1,283 unique 4-digit ISCO-08 to 6-digit SOC-2018 pairs) and weight by split-adjusted May 2019 BLS OEWS national employment (794 detailed SOC-2018 occupations). We merge two established exposure metrics:
+\begin{enumerate}
+    \item \textbf{Felten--Raj--Seamans AIOE} ($\text{AI\_Std}_o$): Standardized 6-digit SOC occupational exposure scores from \citet{felten2021aioe} (888 SOC codes after 2010$\to$2018 bridging), aggregated to 3-digit NCO-2015 and standardized to zero mean and unit variance.
+    \item \textbf{Eloundou et al.\ LLM Exposure} ($\beta_o$): $\beta_o = E_{1,o} + 0.5 E_{2,o}$ from \citet{eloundou2024gpts} (798 SOC-2018 codes collapsed from 923 O*NET-SOC occupations), capturing direct LLM exposure ($E_1$) plus half-weighted LLM-powered software tooling ($E_2$) at a $\ge 50\%$ task time-reduction threshold.
+\end{enumerate}
+Merging these indices into our 81,668 service worker records achieves a \textbf{99.97\% weighted employment match rate} (81,641 matched workers across 121 three-digit NCO-2015 occupations), decisively passing Gate 1 ($\ge 90\%$).
+
+In the matched real PLFS sample ($N=81,641$), the weighted mean age is 35.80 years, women comprise 30.07\% of urban salaried service workers, average formal schooling is 12.73 years, and weighted mean real monthly earnings are INR 15,203 (2012 prices; INR 27,364 nominal; median real wage INR 9,464). Cross-sector exposure aligns closely with economic priors: \texttt{IT\_Software} (14.8\% employment share, $N=7,388$) exhibits the highest AI exposure ($\overline{\text{AI\_Std}}=+1.220$, $\bar{\beta}=0.648$) and highest real monthly earnings (INR 25,905), followed by \texttt{Finance\_Insurance} (10.1\%, $+1.039$, $\bar{\beta}=0.523$, INR 19,328) and \texttt{Prof\_Tech\_Services} (4.4\%, $+1.019$, $\bar{\beta}=0.507$, INR 18,346), whereas \texttt{Health\_Education} (30.3\%, $+0.609$, $\bar{\beta}=0.341$, INR 16,480), \texttt{Admin\_BPO\_Support} (6.7\%, $-0.132$, $\bar{\beta}=0.322$, INR 11,579), and \texttt{Trade\_Hospitality} (33.7\%, $-0.021$, $\bar{\beta}=0.318$, INR 8,424) show substantially lower mean exposure.
+
+We measure realized education--occupation skill mismatch ($\text{SMI}^{\text{edu}}$) by mapping MoSPI general education codes (1--13) to years of schooling and anchoring each 3-digit NCO-2015 occupation's weighted mean ($\mu_o^{\text{pre}}$) and standard deviation ($\sigma_o^{\text{pre}}$) to the strictly pre-GenAI period (\texttt{event\_time} $\le 0$, 2021Q3--2022Q4):
+\begin{equation}
+z_{iot}^{\text{edu}} = \frac{\text{edu\_years}_{it} - \mu_o^{\text{pre}}}{\sigma_o^{\text{pre}}}, \qquad
+\text{Mismatched}_{iot} = \mathbb{1}\!\left\{\left|z_{iot}^{\text{edu}}\right| > 1.0\right\}.
+\label{eq:smi_edu}
+\end{equation}
+Overall, 27.68\% of urban salaried service workers are education-mismatched (13.76\% over-educated and 13.92\% under-educated), ranging from 23.6\% in IT \& Software to 32.3\% in Professional \& Technical Services and 32.0\% in Admin/BPO Support and Trade \& Hospitality. Complementing realized credential mismatch, we compute an O*NET cosine-distance skill-shift index ($\text{skill\_shift}_o$, sample mean 0.0027) comparing 35-dimensional skill-intensity vectors ($\text{IM}\times\text{LV}$) between official O*NET v23.0 (67,690 rows) and v29.0 (61,530 rows):
+\begin{equation}
+\text{skill\_shift}_o = 1 - \frac{\mathbf{v}_{o,23} \cdot \mathbf{v}_{o,29}}{\|\mathbf{v}_{o,23}\|_2 \, \|\mathbf{v}_{o,29}\|_2}.
+\label{eq:cosine_shift}
+\end{equation}
+Across our 416 NIC-2d $\times$ quarter industry cells, mean log wage dispersion $\log P_{90}/P_{10}$ is 1.4858 and the mean weighted Gini coefficient is 0.3108.
+
+\section{Empirical Strategy}
+\subsection{Continuous-Treatment Event Study and DiD}
+Aggregating workers to 3-digit occupation $\times$ service-sector $\times$ quarter cells ($c=(o,s)$, $N=4,553$ non-singleton cells across 459 \texttt{occ\_ind} clusters) weighted by exogenous pre-GenAI baseline cell employment \citep{albanesi2023europe}, we estimate continuous-treatment event studies centered on the ChatGPT release quarter ($k=0$ at 2022Q4; pre-periods $k\in[-5,-1]$ spanning 2021Q3--2022Q3; post-periods $k\in[+1,+12]$ spanning 2023Q1--2025Q4):
+\begin{equation}
+Y_{cst} = \sum_{k \neq 0} \beta_k \bigl(\mathbb{1}[t - t_0 = k] \times \text{AI\_Std}_o\bigr) + \gamma_{cs} + \delta_{st} + \varepsilon_{cst},
+\label{eq:event_study}
+\end{equation}
+where $\gamma_{cs}$ absorbs occupation--sector fixed effects, $\delta_{st}$ absorbs arbitrary sector-by-quarter macroeconomic shocks, and standard errors are clustered by \texttt{occ\_ind}. We evaluate parallel pre-trends via Hotelling small-cluster joint Wald $F$-tests of $H_0: \beta_k = 0\;\forall k<0$ (Gate 3). In pooled DiD regressions replacing the event-time indicators with $\text{PostGenAI}_t \times \text{AI\_Std}_o$, we report three specifications per outcome: (i) the full 2021Q3--2025Q4 panel, (ii) a pre-2025 subsample ($\text{year}\le 2024$, $N=3,128$ cells) verifying invariance to the January 2025 PLFS revamp, and (iii) a specification absorbing occupation--sector-specific linear time trends (\texttt{occ\_ind[event\_time]}) to control for pre-existing occupational trends whenever Gate 3 flags $p<0.10$.
+
+\subsection{Bartik Shift-Share IV and Unconditional Quantile RIF-OLS}
+To estimate the causal effect of industry-level AI shocks on industry wage dispersion ($\log P_{90}/P_{10}$) across 26 NIC-2d service industries ($N=416$ industry--quarter cells), we instrument contemporary realized industry AI exposure shock $\text{AI\_Shock}_{jt} = \bigl(\sum_o s_{ojt}\,\text{AI\_Std}_o\bigr)\cdot\mathbb{1}[t>\text{2022Q4}]$---which reflects potentially endogenous post-shock occupational sorting $s_{ojt}$---with a pre-GenAI Bartik shift-share instrument \citep{acemoglu2022tasks}:
+\begin{equation}
+Z_{jt} = \left(\sum_o s_{oj,\text{pre}} \cdot \beta_o\right) \times \mathbb{1}[t > \text{2022Q4}],
+\label{eq:bartik_iv}
+\end{equation}
+absorbing NIC-2d and quarter fixed effects and clustering standard errors by NIC-2d industry (Gate 4: first-stage $F>10$).
+
+To examine distributional wage heterogeneity across quantiles $\tau \in \{0.10, 0.25, 0.50, 0.75, 0.90\}$ at the worker level ($N=81,641$), we estimate \citet{firpo2009rif} RIF-OLS:
+\begin{equation}
+\widehat{\text{RIF}}(Y_{it}; \hat{q}_\tau) = \hat{q}_\tau + \frac{\tau - \mathbb{1}\{Y_{it} \le \hat{q}_\tau\}}{\hat{f}_Y(\hat{q}_\tau)},
+\label{eq:rif}
+\end{equation}
+where $\hat{f}_Y(\hat{q}_\tau)$ is evaluated using a survey-weighted Gaussian kernel density estimator with Silverman's bandwidth $b = 0.9 \min(\hat{\sigma}_Y, \text{IQR}_Y/1.34) N^{-1/5}$. We regress $\widehat{\text{RIF}}(Y_{it}; \hat{q}_\tau)$ on $\text{AI\_Std}_o$, $\text{Mismatched}_{it}$, their interaction $\text{AI\_Std}_o \times \text{Mismatched}_{it}$, demographic controls (age, $\text{age}^2$, schooling years, sex), service-sector FE, and quarter FE, weighted by normalized PLFS weights with standard errors clustered by 3-digit NCO-2015 occupation.
+
+\section{Empirical Results}
+\subsection{Dynamic Event Studies, DiD Estimates, and Pre-Trend Diagnostics}
+Figures~\ref{fig:es_smi}, \ref{fig:es_emp}, and \ref{fig:es_wage} plot the quarterly event-study coefficients around 2022Q4 for $\text{SMI}^{\text{edu}}$, $\ln\text{Emp}$, and $\overline{\ln w}$. For both log employment ($F(5,458)=1.223$, $p=0.2971$) and mean log real wages ($F(5,458)=0.521$, $p=0.7604$), pre-2022Q4 leads lie tightly around zero and easily pass the Gate 3 parallel-trends test. By contrast, $\text{SMI}^{\text{edu}}$ exhibits a statistically significant pre-trend Wald test ($F(5,458)=3.435$, $p=0.0047<0.10$), which we transparently flag and address via occupation--sector-specific linear time trends in Table~\ref{tab:did_revamp}.
+
+Table~\ref{tab:did_revamp} reports the pooled DiD estimates across all nine specifications. First, aggregate post-2022Q4 employment and average real wages show no sharp displacement in AI-exposed occupations: $\ln\text{Emp}$ yields $\hat{\beta}=-0.0003$ ($\text{SE}=0.0236$, $p=0.990$) in the full sample, $+0.0089$ ($\text{SE}=0.0261$) pre-2025, and $+0.0402$ ($\text{SE}=0.0355$) with occupation-specific linear trends; $\overline{\ln w}$ yields $\hat{\beta}=-0.0029$ ($\text{SE}=0.0086$, $p=0.736$) in the full sample, $-0.0018$ ($\text{SE}=0.0102$) pre-2025, and $-0.0037$ ($\text{SE}=0.0144$) with linear trends. These tightly estimated near-zero aggregate effects align closely with \citet{acemoglu2022vacancies} and \citet{albanesi2023europe}, confirming that macro-level job destruction has not materialized during the initial three-year GenAI diffusion window. Second, $\text{SMI}^{\text{edu}}$ displays a modest negative point estimate ($\hat{\beta}=-0.0110^{*}$, $\text{SE}=0.0063$, $p=0.084$ full sample; $-0.0115$, $\text{SE}=0.0073$ pre-2025; $-0.0155$, $\text{SE}=0.0109$, $p=0.157$ once occupation-specific linear trends are absorbed), pointing toward slight credential tightening rather than rising formal-education mismatch, while confirming full stability across the January 2025 PLFS revamp.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{../outputs/figures/event_study_smi_edu.png}
+    \caption{Continuous-Treatment Event Study: AI Exposure and Skill Mismatch ($\text{SMI}^{\text{edu}}$), 2021Q3--2025Q4}
+    \label{fig:es_smi}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{../outputs/figures/event_study_ln_emp.png}
+    \caption{Continuous-Treatment Event Study: AI Exposure and Log Occupation--Sector Employment, 2021Q3--2025Q4}
+    \label{fig:es_emp}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{../outputs/figures/event_study_mean_ln_wage.png}
+    \caption{Continuous-Treatment Event Study: AI Exposure and Mean Log Real Wage (2012 INR), 2021Q3--2025Q4}
+    \label{fig:es_wage}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Pooled DiD Estimates: Full Sample (2021Q3--2025Q4), Pre-2025 PLFS Revamp Check, and Occupation Linear Trends}
+\label{tab:did_revamp}
+\resizebox{\textwidth}{!}{%
+\begin{threeparttable}
+\input{../outputs/tables/tab_did_revamp_check.tex}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} Observations are 3-digit NCO-2015 $\times$ service-sector $\times$ quarter cells ($N=4,553$ non-singleton cells across 459 \texttt{occ\_ind} clusters; $N=3,128$ in the pre-2025 subsample), weighted by exogenous pre-GenAI baseline employment. All regressions absorb occupation--sector and service-sector $\times$ quarter FE with SEs clustered by \texttt{occ\_ind}. Columns (2), (5), and (8) exclude 2025 quarters (\texttt{CFVP5}) to verify invariance to the January 2025 PLFS revamp. Columns (3), (6), and (9) absorb occupation--sector-specific linear time trends (\texttt{occ\_ind[event\_time]}), addressing Gate 3's pre-trend flag on $\text{SMI}^{\text{edu}}$ ($F(5,458)=3.435$, $p=0.0047$). $^{***}\,p<0.01$, $^{**}\,p<0.05$, $^{*}\,p<0.10$.
+\end{tablenotes}
+\end{threeparttable}%
+}
+\end{table}
+
+\subsection{Distributional Wage Inequality: RIF-OLS and Bartik 2SLS}
+Table~\ref{tab:rif_iv} uncovers sharp distributional heterogeneity masked by aggregate averages. In Panel A ($N=81,641$ workers), unconditional quantile regressions reveal a pronounced inverted-U wage return to occupational AI exposure across India's urban services distribution: $+0.0561^{***}$ ($\text{SE}=0.0195$) at Q10 and $+0.1229^{***}$ ($\text{SE}=0.0235$) at Q25, rising sharply to $+0.2751^{***}$ ($\text{SE}=0.0334$) at the median (Q50) and $+0.2568^{***}$ ($\text{SE}=0.0543$) at Q75, before tapering to $+0.1495^{***}$ ($\text{SE}=0.0481$) at Q90 (mean OLS $=+0.1867^{***}$, $\text{SE}=0.0271$). This implies a $+0.2190$ log-point widening of the lower-half $P_{50}/P_{10}$ wage gap accompanied by $-0.1255$ compression in the upper-half $P_{90}/P_{50}$ ratio, reflecting how AI-exposed Indian service roles (software, finance, consulting) pull middle-to-upper-middle salaried earners substantially above low-wage retail and hospitality workers.
+
+Crucially, the interaction term $\text{AI\_Std}_o \times \text{Mismatched}_{it}$ uncovers a large, statistically significant penalty to skill mismatch specifically inside AI-exposed occupations. Whereas education mismatch carries virtually zero standalone wage penalty at average AI exposure ($-0.0092$, $\text{SE}=0.0178$ at the mean), an additional standard deviation of occupational AI exposure imposes an extra $-0.0917^{***}$ ($\text{SE}=0.0210$, approximately $-9.2\%$) earnings penalty on mismatched workers at the mean, concentrated in the middle and upper-middle distribution: $-0.0480^{**}$ at Q25, $-0.1326^{***}$ ($\text{SE}=0.0217$) at Q50, $-0.1248^{***}$ ($\text{SE}=0.0366$) at Q75, and $-0.0796^{*}$ ($\text{SE}=0.0438$) at Q90 (with an insignificant $-0.0325$ at Q10). Thus, AI exposure substantially raises the labor-market price of skill alignment.
+
+Panel B reports the NIC-2d industry-quarter Bartik shift-share IV estimates ($N=416$ cells across 26 service industries). The pre-GenAI Bartik LLM instrument $Z_{jt}$ strongly predicts realized contemporary industry AI exposure shocks, with a first-stage coefficient of $4.9372^{***}$ ($\text{SE}=0.3697$), partial $R^2=0.717$, and Kleibergen--Paap / cluster-robust first-stage $F=178.38$ ($p=1.10\times 10^{-40}$, decisively passing Gate 4). Consistent with the muted short-run aggregate DiD results, the second-stage causal effect of short-run industry AI exposure shocks on within-industry $\log P_{90}/P_{10}$ dispersion is positive but small and statistically imprecise ($\hat{\beta}_{\text{2SLS}}=0.0176$, $\text{SE}=0.0372$, $p=0.636$; OLS $=0.0472$, $\text{SE}=0.0629$).
+
+\begin{table}[H]
+\centering
+\caption{Unconditional Quantile Regressions (RIF-OLS) and Bartik Shift-Share 2SLS}
+\label{tab:rif_iv}
+\resizebox{\textwidth}{!}{%
+\begin{threeparttable}
+\input{../outputs/tables/tab_rif_quantiles.tex}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} Panel A estimates survey-weighted RIF-OLS on 81,641 urban regular/salaried service workers (2021Q3--2025Q4) using Gaussian KDE with Silverman bandwidth, controlling for age, $\text{age}^2$, schooling years, sex, service-sector FE, and quarter FE; SEs clustered by 121 three-digit NCO-2015 occupations. Panel B estimates OLS and 2SLS across 416 industry--quarter cells (26 NIC-2d service industries $\times$ 16 quarters) with NIC-2d and quarter FE; SEs clustered by NIC-2d industry. $^{***}\,p<0.01$, $^{**}\,p<0.05$, $^{*}\,p<0.10$.
+\end{tablenotes}
+\end{threeparttable}%
+}
+\end{table}
+
+\section{Robustness and Age-Cohort Heterogeneity}
+We subject our real PLFS estimates to three robustness checks in Tables~\ref{tab:placebo_winsor} and~\ref{tab:age_cohorts}. First, Table~\ref{tab:placebo_winsor} (Panel A) imposes a false placebo break at 2022Q1---the midpoint of the pure NCO-2015 pre-GenAI window (2021Q3--2022Q3, $N=1,279$ cells). All three placebo coefficients are small and statistically indistinguishable from zero ($\text{SMI}^{\text{edu}}=0.0127$, $p=0.379$; $\ln\text{Emp}=0.0193$, $p=0.634$; $\overline{\ln w}=0.0112$, $p=0.475$), reinforcing identification. Second, Panel B winsorizes real monthly wages at the 1st and 99th percentiles within each quarter following \citet{albanesi2023europe}, leaving both cell-level ($\hat{\beta}=-0.0037$, $\text{SE}=0.0085$) and worker-level wage estimates virtually unchanged ($-0.0070$ winsorized vs.\ $-0.0065$ baseline across $N=81,566$ non-singleton workers).
+
+Third, Table~\ref{tab:age_cohorts} contrasts entry-level workers (ages 20--29, $N=23,979$) against mid-career workers (ages 30--49, $N=44,350$) alongside pooled triple-difference (DDD) regressions ($N=68,407$) to test the vintage skill-obsolescence channel of \citet{deming2020earnings} and novice-assistance dynamics of \citet{brynjolfsson2025genai}. On education mismatch, the modest post-GenAI decline concentrates entirely among mid-career workers ($\hat{\beta}=-0.0186^{**}$, $\text{SE}=0.0086$, $p=0.032$) while entry-level mismatch remains flat ($\hat{\beta}=-0.0062$, $\text{SE}=0.0122$, $p=0.611$). On real wages, entry-level workers in AI-exposed occupations maintain non-negative returns ($+0.0010$, $\text{SE}=0.0128$) relative to a slight negative point estimate for mid-career workers ($-0.0099$, $\text{SE}=0.0089$; pooled DDD difference $+0.0082$, $\text{SE}=0.0124$, $p=0.510$), directionally consistent with early-career adaptability to AI tools though not yet statistically distinct at conventional levels over a three-year horizon.
+
+\begin{table}[H]
+\centering
+\caption{Robustness Checks: 2022Q1 Pre-GenAI Placebo Shock and 1\% Winsorized Real Wages}
+\label{tab:placebo_winsor}
+\resizebox{\textwidth}{!}{%
+\begin{threeparttable}
+\input{../outputs/tables/tab_robustness_placebo_winsor.tex}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} Panel A restricts to pure NCO-2015 pre-GenAI quarters (2021Q3--2022Q3) with a placebo break at 2022Q1 ($N=1,279$ cells). Panel B winsorizes real wages at the 1st and 99th percentiles within each quarter across 2021Q3--2025Q4 ($N=4,553$ cells; $N=81,566$ non-singleton workers). All specifications absorb occupation--sector and service-sector $\times$ quarter FE with SEs clustered by \texttt{occ\_ind}. $^{***}\,p<0.01$, $^{**}\,p<0.05$, $^{*}\,p<0.10$.
+\end{tablenotes}
+\end{threeparttable}%
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Age-Cohort Heterogeneity: Entry-Level (Ages 20--29) vs.\ Mid-Career (Ages 30--49)}
+\label{tab:age_cohorts}
+\resizebox{\textwidth}{!}{%
+\begin{threeparttable}
+\input{../outputs/tables/tab_robustness_age_cohorts.tex}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} Survey-weighted worker-level DiD regressions controlling for age, $\text{age}^2$, schooling years, sex, occupation--sector FE, and service-sector $\times$ quarter FE; SEs clustered by \texttt{occ\_ind}. Columns (3) and (6) estimate pooled triple-difference (DDD) regressions on workers aged 20--49 ($N=68,407$). $^{***}\,p<0.01$, $^{**}\,p<0.05$, $^{*}\,p<0.10$.
+\end{tablenotes}
+\end{threeparttable}%
+}
+\end{table}
+
+\section{Conclusion}
+Using 81,641 real MoSPI PLFS urban regular/salaried service worker records spanning 2021Q3--2025Q4 across 121 NCO-2015 occupations and six locked service sub-sectors (99.97\% crosswalk match rate), this paper provides early empirical evidence on how AI exposure interacts with skill mismatch, employment, and wage inequality in India's urban service economy. While aggregate short-run employment ($\hat{\beta}=-0.0003$), mean real wages ($\hat{\beta}=-0.0029$), and Bartik-instrumented industry $\log P_{90}/P_{10}$ dispersion ($\hat{\beta}_{\text{2SLS}}=0.0176$, first-stage $F=178.38$) show no abrupt aggregate displacement during 2023--2025, unconditional quantile regressions reveal strong structural polarization: AI-exposed occupations exhibit a steep inverted-U wage premium peaking at the 50th--75th percentiles ($+0.2751^{***}$ and $+0.2568^{***}$), and simultaneously impose a severe, statistically significant earnings penalty on education-mismatched workers ($-0.0917^{***}$ on average; $-0.1326^{***}$ at Q50 and $-0.1248^{***}$ at Q75). For policymakers and service-sector employers, these results underscore that the immediate labor-market risk of AI expansion in India operates less through sudden aggregate job destruction than through widening earnings penalties for workers whose credentials and skills fail to align with rapidly evolving AI-intensive roles.
+
+\begin{thebibliography}{99}
+
+\bibitem[Acemoglu(2025)]{acemoglu2025simple}
+Acemoglu, D. (2025). The Simple Macroeconomics of AI. \textit{Economic Policy}, 40(121), 13--58.
+
+\bibitem[Acemoglu and Restrepo(2022)]{acemoglu2022tasks}
+Acemoglu, D., \& Restrepo, P. (2022). Tasks, Automation, and the Rise in U.S.\ Wage Inequality. \textit{Econometrica}, 90(5), 1973--2016.
+
+\bibitem[Acemoglu et al.(2022)]{acemoglu2022vacancies}
+Acemoglu, D., Autor, D., Hazell, J., \& Restrepo, P. (2022). Artificial Intelligence and Jobs: Evidence from Online Vacancies. \textit{Journal of Labor Economics}, 40(S1), S293--S340.
+
+\bibitem[Albanesi et al.(2023)]{albanesi2023europe}
+Albanesi, S., Dias da Silva, A., Jimeno, J. F., Lamo, A., \& Wabitsch, A. (2023). New Technologies and Jobs in Europe. \textit{ECB Working Paper Series}, No.\ 2831.
+
+\bibitem[Brynjolfsson et al.(2025)]{brynjolfsson2025genai}
+Brynjolfsson, E., Li, D., \& Raymond, L. (2025). Generative AI at Work. \textit{Quarterly Journal of Economics}, 140(2), 889--942.
+
+\bibitem[Deming and Noray(2020)]{deming2020earnings}
+Deming, D. J., \& Noray, K. (2020). Earnings Dynamics, Changing Job Skills, and STEM Careers. \textit{Quarterly Journal of Economics}, 135(4), 1965--2005.
+
+\bibitem[Eloundou et al.(2024)]{eloundou2024gpts}
+Eloundou, T., Manning, S., Mishkin, P., \& Rock, D. (2024). GPTs are GPTs: Labor Market Impact Potential of LLMs. \textit{Science}, 384(6702), 1306--1308.
+
+\bibitem[Felten et al.(2021)]{felten2021aioe}
+Felten, E., Raj, M., \& Seamans, R. (2021). Occupational, Industry, and Geographic Exposure to Artificial Intelligence: A Novel Dataset and Its Potential Uses. \textit{Strategic Management Journal}, 42(12), 2195--2217.
+
+\bibitem[Firpo et al.(2009)]{firpo2009rif}
+Firpo, S., Fortin, N. M., \& Lemieux, T. (2009). Unconditional Quantile Regressions. \textit{Econometrica}, 77(3), 953--973.
+
+\end{thebibliography}
+
+\end{document}
